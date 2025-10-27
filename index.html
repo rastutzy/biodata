@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Biodata mbuehh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --card:#101828;
+      --accent:#00e0ff;
+      --accent2:#7c3aed;
+      --text:#f1f5f9;
+      --muted:#94a3b8;
+      --gradient:linear-gradient(135deg,var(--accent),var(--accent2));
+    }
+    *{box-sizing:border-box;}
+    body{
+      font-family:'Poppins',sans-serif;
+      margin:0;
+      background:radial-gradient(circle at top left,#0b0f19 40%,#121a2c 100%);
+      color:var(--text);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      min-height:100vh;
+      padding:40px 20px;
+    }
+    header{
+      text-align:center;
+      margin-bottom:40px;
+      animation:fadeIn 1.2s ease-in-out;
+    }
+    header h1{
+      font-size:2.2rem;
+      font-weight:700;
+      background:var(--gradient);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin:0;
+    }
+    header p{
+      color:var(--muted);
+      font-size:0.95rem;
+      margin-top:8px;
+    }
+    
+    /* Search Bar */
+    .search-container {
+      width: 100%;
+      max-width: 1200px;
+      margin-bottom: 30px;
+      animation: fadeUp 1.2s ease-in-out;
+    }
+    .search-box {
+      width: 100%;
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    .search-box:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 224, 255, 0.2);
+    }
+    .search-box::placeholder {
+      color: var(--muted);
+    }
+    
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(400px,1fr));
+      gap:30px;
+      width:100%;
+      max-width:1200px;
+      animation:fadeUp 1.2s ease-in-out;
+    }
+
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:20px;
+      padding:30px;
+      display:flex;
+      align-items:center;
+      gap:25px;
+      backdrop-filter:blur(10px);
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow:0 10px 20px rgba(0,0,0,0.4);
+    }
+    .card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 15px 30px rgba(0,224,255,0.25);
+    }
+
+    .avatar{
+      width:140px; /* Diperbesar dari 100px */
+      height:140px; /* Diperbesar dari 100px */
+      border-radius:20px; /* Sedikit lebih besar */
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#fff;
+      font-size:28px; /* Diperbesar */
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 3px solid rgba(255,255,255,0.15); /* Border lebih tebal */
+      background: transparent;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px; /* Border radius untuk gambar */
+    }
+
+    .info{
+      flex: 1;
+    }
+    
+    .info .name{
+      font-weight:700;
+      font-size:1.5rem; /* Diperbesar */
+      margin:0;
+      margin-bottom: 8px;
+    }
+    .info .subtitle{
+      color:var(--accent);
+      font-weight:600;
+      margin-top:8px;
+      font-size:1.1rem; /* Diperbesar */
+      margin-bottom: 12px;
+    }
+    .info .meta{
+      color:var(--muted);
+      font-size:1rem; /* Diperbesar */
+      margin-top:8px;
+      line-height:1.6;
+    }
+
+    .footer-note{
+      margin-top:40px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    @keyframes fadeUp {
+      from{opacity:0;transform:translateY(30px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    @keyframes fadeIn {
+      from{opacity:0}
+      to{opacity:1}
+    }
+    
+    /* Responsif untuk perangkat kecil */
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+      }
+      .card {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+        gap: 20px;
+      }
+      .avatar {
+        margin-bottom: 15px;
+        width: 120px;
+        height: 120px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 20px;
+      }
+      .avatar {
+        width: 110px;
+        height: 110px;
+      }
+      .info .name {
+        font-size: 1.3rem;
+      }
+      .info .subtitle {
+        font-size: 1rem;
+      }
+      .info .meta {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Biodata Kelompok</h1>
+    <p>RPL KK</p>
+  </header>
+  
+  <!-- Search Bar -->
+  <div class="search-container">
+    <input type="text" class="search-box" id="searchInput" placeholder="Cari anggota berdasarkan NIS...">
+  </div>
+  
+  <main class="grid" id="membersGrid">
+    <div class="card" data-nis="18052">
+      <div class="avatar">
+        <img src="sell.jpg" alt="Sela">
+      </div>
+      <div class="info">
+        <p class="name">Sela</p>
+        <p class="subtitle">NIS: 18052</p>
+        <p class="meta">ALAMAT: Ds. Bengle RT 14 RW 02, Kec. Talang, Kab. Tegal</p>
+      </div>
+    </div>
+    
+    <div class="card" data-nis="18027">
+      <div class="avatar">
+        <img src="mir.jpg" alt="Almira">
+      </div>
+      <div class="info">
+        <p class="name">Almira Putri Aulia</p>
+        <p class="subtitle">NIS: 18027</p>
+        <p class="meta">ALAMAT: Ds. Karangmangu RT 03 RW 01, Kec. Tarub, Kab. Tegal</p>
+      </div>
+    </div>
+
+    <div class="card" data-nis="18051">
+      <div class="avatar">
+        <img src="Ry.jpg" alt="Rayis">
+      </div>
+      <div class="info">
+        <p class="name">Rayis Abdullah Mufid</p>
+        <p class="subtitle">NIS: 18051</p>
+        <p class="meta">ALAMAT: Ds. Pekauman Kulon RT 04 RW 03, Kec. Dukuhturi, Kab. Tegal</p>
+      </div>
+    </div>
+
+    <div class="card" data-nis="18029">
+      <div class="avatar">
+        <img src="fadil.jpg" alt="Fadilah">
+      </div>
+      <div class="info">
+        <p class="name">Fadilah Arofah</p>
+        <p class="subtitle">NIS: 18029</p>
+        <p class="meta">ALAMAT: Jl. Tanjung RT 04 RW 04, Kel. Kejambon, Kec. Tegal Timur, Kota Tegal</p>
+      </div>
+    </div>
+
+    <div class="card" data-nis="18035">
+      <div class="avatar">
+        <img src="iin.jpg" alt="Haniin">
+      </div>
+      <div class="info">
+        <p class="name">Haniin Naya Putri</p>
+        <p class="subtitle">NIS: 18035</p>
+        <p class="meta">ALAMAT: Ds. Tegalwangi RT 11 RW 04, Kec. Talang, Kab. Tegal</p>
+      </div>
+    </div>
+
+    <div class="card" data-nis="18034">
+      <div class="avatar">
+        <img src="rs.jpg" alt="Fathur">
+      </div>
+      <div class="info">
+        <p class="name">Fathur Razak Rastu Febrian</p>
+        <p class="subtitle">NIS: 18034</p>
+        <p class="meta">ALAMAT: Ds. Yamansari RT 02 RW 11, Kec. Lebaksiu, Kab. Tegal</p>
+      </div>
+    </div>
+  </main>
+  
+  <p class="footer-note">© 2025 Kelompok Ror</p>
+
+  <script>
+    document.getElementById('searchInput').addEventListener('input', function() {
+      const searchTerm = this.value.trim();
+      const cards = document.querySelectorAll('.card');
+      
+      if (searchTerm === '') {
+        // Jika kotak pencarian kosong, tampilkan semua kartu
+        cards.forEach(card => {
+          card.style.display = 'flex';
+        });
+      } else {
+        // Jika ada input pencarian, tampilkan hanya kartu dengan NIS yang sesuai
+        cards.forEach(card => {
+          const nis = card.getAttribute('data-nis');
+          if (nis === searchTerm) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
